@@ -1,0 +1,1700 @@
+
+/* =====================================
+   NEXORA DIGITAL
+   MAIN STYLESHEET
+===================================== */
+
+
+/* 1. GLOBAL VARIABLES */
+
+:root {
+    --primary: #2563eb;
+    --primary-light: #3b82f6;
+    --primary-dark: #1d4ed8;
+
+    --background: #ffffff;
+    --surface: #f5f7fb;
+    --surface-card: #ffffff;
+
+    --text: #101827;
+    --text-muted: #64748b;
+
+    --border: #e2e8f0;
+    --header-bg: rgba(255, 255, 255, 0.94);
+
+    --shadow: 0 12px 35px rgba(15, 23, 42, 0.08);
+
+    --transition: all 0.3s ease;
+}
+
+
+/* 2. DARK THEME */
+
+:root[data-theme="dark"] {
+    --background: #080f1e;
+    --surface: #101a2d;
+    --surface-card: #14213a;
+
+    --text: #f1f5f9;
+    --text-muted: #a0aec0;
+
+    --border: #26354c;
+    --header-bg: rgba(8, 15, 30, 0.94);
+
+    --shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+}
+
+
+/* 3. RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+    transition: var(--transition);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font: inherit;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+
+/* 4. HEADER */
+
+.header {
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--header-bg);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+    max-width: 1200px;
+    min-height: 76px;
+    margin: auto;
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+
+/* LOGO */
+
+.logo {
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    color: var(--text);
+    white-space: nowrap;
+}
+
+.logo span {
+    color: var(--primary);
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+
+/* NAVIGATION */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav-links a {
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--primary);
+}
+
+
+/* NAV ACTIONS */
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.theme-toggle {
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    font-size: 19px;
+    transition: var(--transition);
+}
+
+.theme-toggle:hover {
+    background: var(--primary);
+    color: white;
+}
+
+.nav-cta {
+    background: var(--primary);
+    color: white;
+    padding: 10px 18px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+.nav-cta:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+
+/* MOBILE MENU BUTTON */
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--text);
+    font-size: 27px;
+    cursor: pointer;
+}
+
+
+/* 5. HERO SECTION */
+
+.hero {
+    max-width: 1200px;
+    min-height: 620px;
+    margin: auto;
+    padding: 100px 5%;
+
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 60px;
+
+    overflow: hidden;
+}
+
+.hero-content {
+    animation: slideUp 0.8s ease both;
+}
+
+.hero-label {
+    display: inline-block;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 5vw, 68px);
+    line-height: 1.12;
+    letter-spacing: -2.5px;
+    font-weight: 900;
+    margin-bottom: 24px;
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--primary);
+}
+
+.hero-content > p {
+    max-width: 530px;
+    color: var(--text-muted);
+    font-size: 16px;
+    margin-bottom: 32px;
+}
+
+
+/* HERO BUTTONS */
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.btn-primary,
+.btn-secondary {
+    padding: 14px 23px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-3px);
+}
+
+.btn-secondary {
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+.btn-secondary:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+
+/* HERO NOTE */
+
+.hero-note {
+    margin-top: 35px;
+    color: var(--text-muted);
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #22c55e;
+}
+
+
+/* 6. HERO VISUAL */
+
+.hero-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: float 5s ease-in-out infinite;
+}
+
+.visual-card {
+    width: 100%;
+    max-width: 440px;
+    min-height: 340px;
+
+    background: linear-gradient(
+        135deg,
+        #101827,
+        #142d5b,
+        #2563eb
+    );
+
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 25px 65px rgba(37, 99, 235, 0.22);
+    border: 1px solid rgba(255,255,255,0.12);
+}
+
+.visual-top {
+    display: flex;
+    gap: 7px;
+    padding: 17px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+
+.visual-top span {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #60a5fa;
+}
+
+.visual-content {
+    min-height: 290px;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+
+.visual-symbol {
+    width: 95px;
+    height: 95px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 25px;
+    background: linear-gradient(
+        135deg,
+        #60a5fa,
+        #2563eb
+    );
+
+    font-size: 60px;
+    font-weight: 900;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+    margin-bottom: 20px;
+}
+
+.visual-content h2 {
+    font-size: 22px;
+    letter-spacing: 2px;
+}
+
+.visual-content p {
+    color: #bfdbfe;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+.visual-lines {
+    width: 75%;
+    margin-top: 25px;
+    display: grid;
+    gap: 8px;
+}
+
+.visual-lines span {
+    height: 6px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.22);
+}
+
+.visual-lines span:nth-child(2) {
+    width: 80%;
+}
+
+.visual-lines span:nth-child(3) {
+    width: 60%;
+}
+
+
+/* 7. SERVICES PREVIEW */
+
+.services-preview {
+    padding: 100px 5%;
+    background: var(--surface);
+}
+
+.section-heading {
+    max-width: 700px;
+    margin: 0 auto 55px;
+    text-align: center;
+}
+
+.section-heading > span {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    font-size: clamp(30px, 4vw, 43px);
+    line-height: 1.2;
+    margin: 14px 0;
+    letter-spacing: -1px;
+}
+
+.section-heading h2 span {
+    color: var(--primary);
+}
+
+.section-heading p {
+    color: var(--text-muted);
+    font-size: 15px;
+}
+
+
+/* SERVICE GRID */
+
+.service-grid {
+    max-width: 1100px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+
+/* SERVICE CARDS */
+
+.service-card {
+    background: var(--surface-card);
+    padding: 32px 25px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    transition: var(--transition);
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--primary);
+    box-shadow: var(--shadow);
+}
+
+.service-icon {
+    width: 48px;
+    height: 48px;
+    background: rgba(37, 99, 235, 0.12);
+    color: var(--primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 900;
+    margin-bottom: 22px;
+}
+
+.service-card h3 {
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.service-card p {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 23px;
+}
+
+.service-card a {
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+
+/* 8. FOOTER */
+
+.footer {
+    background: #101827;
+    color: white;
+    padding: 45px 5%;
+}
+
+.footer-content {
+    max-width: 1100px;
+    margin: auto;
+    text-align: center;
+}
+
+.footer .logo {
+    color: white;
+    display: inline-block;
+    margin-bottom: 12px;
+}
+
+.footer-content > p {
+    color: #a0aec0;
+    font-size: 13px;
+}
+
+.copyright {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #26354c;
+}
+
+
+/* 9. ANIMATIONS */
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+
+/* 10. TABLET RESPONSIVENESS */
+
+@media (max-width: 950px) {
+
+    .navbar {
+        padding: 0 4%;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .hero {
+        gap: 35px;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+
+    .service-grid {
+        gap: 15px;
+    }
+
+    .service-card {
+        padding: 25px 18px;
+    }
+
+}
+
+
+/* 11. MOBILE RESPONSIVENESS */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        min-height: 70px;
+        padding: 0 5%;
+        flex-wrap: wrap;
+    }
+
+    .menu-toggle {
+        display: block;
+        order: 3;
+    }
+
+    .nav-actions {
+        margin-left: auto;
+    }
+
+    .nav-cta {
+        display: none;
+    }
+
+    .nav-links {
+        display: none;
+        width: 100%;
+        order: 4;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 10px 0 18px;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 12px 5px;
+        border-bottom: 1px solid var(--border);
+    }
+
+
+    /* HERO */
+
+    .hero {
+        min-height: auto;
+        padding: 75px 6%;
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 55px;
+    }
+
+    .hero-content > p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-note {
+        justify-content: center;
+    }
+
+    .hero-visual {
+        width: 100%;
+    }
+
+    .visual-card {
+        max-width: 420px;
+    }
+
+
+    /* SERVICES */
+
+    .services-preview {
+        padding: 75px 6%;
+    }
+
+    .service-grid {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+    }
+
+    .service-card {
+        padding: 30px;
+    }
+
+}
+
+
+/* 12. SMALL MOBILE SCREENS */
+
+@media (max-width: 420px) {
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .logo span {
+        font-size: 11px;
+    }
+
+    .hero {
+        padding-top: 60px;
+    }
+
+    .hero h1 {
+        font-size: 39px;
+        letter-spacing: -1.5px;
+    }
+
+    .hero-content > p {
+        font-size: 14px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        width: 100%;
+        text-align: center;
+    }
+
+    .visual-card {
+        min-height: 300px;
+    }
+
+    .section-heading h2 {
+        font-size: 30px;
+    }
+
+}
+
+
+/* 13. ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+/* =================================
+   NEXORA DIGITAL - SERVICES PAGE
+================================= */
+
+/* Page Introduction */
+.page-hero {
+    padding: 100px 20px 85px;
+    text-align: center;
+    background:
+        radial-gradient(
+            circle at top right,
+            rgba(37, 99, 235, 0.13),
+            transparent 45%
+        ),
+        var(--surface);
+}
+
+.page-hero .container {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.section-label {
+    display: inline-block;
+    color: var(--primary);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+}
+
+.page-hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    line-height: 1.15;
+    margin-bottom: 22px;
+    color: var(--text);
+}
+
+.page-hero p {
+    max-width: 650px;
+    margin: 0 auto;
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+/* Services Section */
+.services-section {
+    padding: 90px 0;
+    background: var(--background);
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 50px;
+}
+
+.section-heading h2 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    margin-bottom: 14px;
+    color: var(--text);
+}
+
+.section-heading p {
+    color: var(--text-muted);
+    line-height: 1.7;
+}
+
+/* Services Grid */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.service-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 30px;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--primary);
+    box-shadow: var(--shadow);
+}
+
+.service-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: rgba(37, 99, 235, 0.12);
+    color: var(--primary);
+    font-weight: 800;
+    margin-bottom: 24px;
+}
+
+.service-card h3 {
+    color: var(--text);
+    font-size: 1.2rem;
+    margin-bottom: 14px;
+}
+
+.service-card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    margin-bottom: 22px;
+}
+
+.service-card a {
+    color: var(--primary);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.service-card a:hover {
+    text-decoration: underline;
+}
+
+/* Services Call To Action */
+.services-cta {
+    padding: 80px 20px;
+    text-align: center;
+    background: var(--surface);
+}
+
+.services-cta .container {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.services-cta h2 {
+    color: var(--text);
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    margin-bottom: 15px;
+}
+
+.services-cta p {
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 28px;
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .page-hero {
+        padding: 75px 20px 65px;
+    }
+
+    .services-section {
+        padding: 65px 0;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .service-card {
+        padding: 25px;
+    }
+
+    .services-cta {
+        padding: 65px 20px;
+    }
+}
+
+/* =================================
+   NEXORA DIGITAL - PORTFOLIO PAGE
+================================= */
+
+.portfolio-section {
+    padding: 90px 0;
+    background: var(--background);
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.portfolio-card {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--surface);
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.portfolio-card:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--shadow);
+}
+
+/* Project Preview Areas */
+
+.portfolio-preview {
+    padding: 24px 18px;
+    min-height: 245px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.business-preview {
+    background: #dbeafe;
+}
+
+.school-preview {
+    background: #dcfce7;
+}
+
+.shop-preview {
+    background: #ede9fe;
+}
+
+/* Browser Mockup */
+
+.preview-browser {
+    width: 100%;
+    max-width: 330px;
+    overflow: hidden;
+    border-radius: 9px;
+    background: white;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.15);
+}
+
+.browser-dots {
+    height: 25px;
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: #f1f5f9;
+}
+
+.browser-dots span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #94a3b8;
+}
+
+/* Business Preview */
+
+.business-screen {
+    min-height: 180px;
+    padding: 15px;
+    color: #101827;
+    background: #ffffff;
+}
+
+.preview-brand {
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.preview-brand span {
+    color: #2563eb;
+}
+
+.preview-main {
+    margin-top: 25px;
+}
+
+.preview-main > span {
+    color: #2563eb;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.preview-main h3 {
+    margin: 7px 0 12px;
+    font-size: 25px;
+    color: #101827;
+}
+
+.preview-button {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 4px;
+    background: #2563eb;
+    color: white;
+    font-size: 9px;
+}
+
+/* School Preview */
+
+.school-screen {
+    min-height: 180px;
+    color: #123b2b;
+    background: #ffffff;
+}
+
+.school-top {
+    padding: 13px;
+    background: #166534;
+    color: white;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.school-main {
+    padding: 20px 14px;
+    text-align: center;
+}
+
+.school-main h3 {
+    font-size: 21px;
+    margin-bottom: 7px;
+}
+
+.school-main p {
+    font-size: 10px;
+    color: #64748b;
+    margin-bottom: 12px;
+}
+
+.school-button {
+    display: inline-block;
+    padding: 7px 12px;
+    background: #166534;
+    color: white;
+    border-radius: 4px;
+    font-size: 9px;
+}
+
+/* Online Store Preview */
+
+.shop-screen {
+    min-height: 180px;
+    color: #1e1b4b;
+    background: #ffffff;
+}
+
+.shop-top {
+    padding: 13px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.shop-top span {
+    color: #7c3aed;
+}
+
+.shop-main {
+    padding: 15px;
+}
+
+.shop-main > span {
+    font-size: 8px;
+    font-weight: 800;
+    color: #7c3aed;
+    letter-spacing: 1px;
+}
+
+.shop-main h3 {
+    margin: 7px 0 15px;
+    font-size: 22px;
+}
+
+.shop-products {
+    display: flex;
+    gap: 8px;
+}
+
+.shop-products div {
+    flex: 1;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5px;
+    background: #ede9fe;
+    color: #6d28d9;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+/* Project Information */
+
+.portfolio-info {
+    padding: 25px;
+}
+
+.portfolio-category {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: var(--primary);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.portfolio-info h3 {
+    color: var(--text);
+    font-size: 1.25rem;
+    margin-bottom: 12px;
+}
+
+.portfolio-info p {
+    color: var(--text-muted);
+    font-size: 0.93rem;
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+.project-status {
+    display: inline-block;
+    padding: 7px 11px;
+    border-radius: 20px;
+    background: rgba(37, 99, 235, 0.1);
+    color: var(--primary);
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+/* Responsive Portfolio */
+
+@media (max-width: 950px) {
+    .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .portfolio-section {
+        padding: 65px 0;
+    }
+
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .portfolio-preview {
+        min-height: 230px;
+    }
+
+    .portfolio-info {
+        padding: 22px;
+    }
+}
+
+/* =================================
+   NEXORA DIGITAL - ABOUT PAGE
+================================= */
+
+/* Company Introduction */
+
+.about-intro {
+    padding: 90px 0;
+    background: var(--background);
+}
+
+.about-intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.about-content h2 {
+    color: var(--text);
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    line-height: 1.2;
+    margin-bottom: 24px;
+}
+
+.about-content p {
+    color: var(--text-muted);
+    line-height: 1.9;
+    margin-bottom: 16px;
+}
+
+/* About Visual */
+
+.about-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 350px;
+    padding: 25px;
+    border-radius: 20px;
+    background:
+        radial-gradient(
+            circle at top right,
+            rgba(37, 99, 235, 0.3),
+            transparent 55%
+        ),
+        #101827;
+}
+
+.about-visual-card {
+    width: 100%;
+    max-width: 340px;
+    padding: 35px 25px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.06);
+    color: white;
+}
+
+.about-symbol {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    background: #2563eb;
+    font-size: 2.5rem;
+    font-weight: 800;
+    box-shadow: 0 10px 30px rgba(37, 99, 235, 0.35);
+}
+
+.about-visual-card h3 {
+    font-size: 1.25rem;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.about-visual-card p {
+    color: #cbd5e1;
+    font-size: 0.9rem;
+}
+
+.about-visual-line {
+    width: 55px;
+    height: 3px;
+    margin: 22px auto;
+    border-radius: 5px;
+    background: #3b82f6;
+}
+
+.about-visual-card > span {
+    color: #cbd5e1;
+    font-size: 0.65rem;
+    letter-spacing: 1px;
+}
+
+/* Mission and Vision */
+
+.mission-section {
+    padding: 85px 0;
+    background: var(--surface);
+}
+
+.mission-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.mission-card {
+    padding: 35px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--background);
+    transition: transform 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.mission-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--primary);
+}
+
+.mission-icon {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 22px;
+    border-radius: 12px;
+    background: rgba(37, 99, 235, 0.12);
+    color: var(--primary);
+    font-weight: 800;
+}
+
+.mission-card h3 {
+    color: var(--text);
+    font-size: 1.35rem;
+    margin-bottom: 15px;
+}
+
+.mission-card p {
+    color: var(--text-muted);
+    line-height: 1.8;
+}
+
+/* Core Values */
+
+.values-section {
+    padding: 90px 0;
+    background: var(--background);
+}
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.value-card {
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: var(--surface);
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.value-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+.value-card h3 {
+    color: var(--text);
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+}
+
+.value-card p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.8;
+}
+
+/* Responsive Design */
+
+@media (max-width: 950px) {
+    .about-intro-grid {
+        gap: 35px;
+    }
+
+    .values-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .about-intro {
+        padding: 65px 0;
+    }
+
+    .about-intro-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .about-visual {
+        min-height: 300px;
+    }
+
+    .mission-section,
+    .values-section {
+        padding: 65px 0;
+    }
+
+    .mission-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .values-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mission-card,
+    .value-card {
+        padding: 25px;
+    }
+}
+
+/* =================================
+   NEXORA DIGITAL - CONTACT PAGE
+================================= */
+
+.contact-section {
+    padding: 90px 0;
+    background: var(--background);
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 65px;
+    align-items: start;
+}
+
+/* Contact Information */
+
+.contact-information {
+    padding-top: 20px;
+}
+
+.contact-information h2 {
+    color: var(--text);
+    font-size: clamp(1.9rem, 4vw, 2.6rem);
+    line-height: 1.25;
+    margin-bottom: 20px;
+}
+
+.contact-information > p {
+    color: var(--text-muted);
+    line-height: 1.9;
+    margin-bottom: 35px;
+}
+
+.contact-detail {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    margin-bottom: 25px;
+}
+
+.contact-detail-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: rgba(37, 99, 235, 0.12);
+    color: var(--primary);
+    font-weight: 800;
+}
+
+.contact-detail h3 {
+    color: var(--text);
+    font-size: 1rem;
+    margin-bottom: 5px;
+}
+
+.contact-detail p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* Contact Form Container */
+
+.contact-form-container {
+    padding: 35px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.contact-form-container h2 {
+    color: var(--text);
+    font-size: 1.6rem;
+    margin-bottom: 10px;
+}
+
+.form-description {
+    color: var(--text-muted);
+    line-height: 1.7;
+    font-size: 0.92rem;
+    margin-bottom: 28px;
+}
+
+/* Form Fields */
+
+.form-group {
+    margin-bottom: 21px;
+}
+
+.form-group label {
+    display: block;
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+    background: var(--background);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: var(--text-muted);
+    opacity: 0.8;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 130px;
+}
+
+.form-group select {
+    cursor: pointer;
+}
+
+/* Submit Button */
+
+.contact-submit {
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.form-feedback {
+    min-height: 20px;
+    margin-top: 15px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+}
+
+/* Responsive Design */
+
+@media (max-width: 850px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .contact-information {
+        padding-top: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .contact-section {
+        padding: 60px 0;
+    }
+
+    .contact-form-container {
+        padding: 23px 18px;
+    }
+
+    .contact-detail {
+        gap: 13px;
+    }
+}
+
+/* CONTACT FORM DELIVERY OPTIONS */
+
+.contact-send-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.contact-send-link {
+    flex: 1;
+    min-width: 140px;
+    padding: 13px 15px;
+    border-radius: 9px;
+    text-align: center;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 700;
+    transition: opacity 0.2s ease,
+                transform 0.2s ease;
+}
+
+.contact-send-link:hover {
+    opacity: 0.85;
+    transform: translateY(-2px);
+}
+
+.whatsapp-link {
+    background: #16a34a;
+    color: #ffffff;
+}
+
+.email-link {
+    background: var(--primary);
+    color: #ffffff;
+}
+
+@media (max-width: 450px) {
+    .contact-send-options {
+        flex-direction: column;
+    }
+}
+/* =================================
+   NEXORA DIGITAL - BRAND IDENTITY
+================================= */
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.logo-image {
+    display: block;
+    width: auto;
+    height: 52px;
+    max-width: 190px;
+    object-fit: contain;
+}
+
+/* Mobile logo sizing */
+
+@media (max-width: 600px) {
+    .logo-image {
+        height: 43px;
+        max-width: 155px;
+    }
+}
